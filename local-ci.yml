@@ -1,0 +1,21 @@
+name: Python local reference checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q
+      - run: python -m clinical_trial.cli all-local --output data/raw
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: local-simulation-results
+          path: results/local/

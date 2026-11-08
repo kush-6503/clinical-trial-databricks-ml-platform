@@ -1,0 +1,19 @@
+# Generated data, trained models and local outputs
+/data/
+/results/local/
+*.joblib
+*.pkl
+*.parquet
+*.csv
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.env
+.env.*
+# Databricks CLI bundles
+.databricks/
+# Notebook and OS junk
+.ipynb_checkpoints/
+.DS_Store
