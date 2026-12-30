@@ -3,16 +3,6 @@
 # [tool.databricks.environment]
 # environment_version = "6"
 # ///
-import importlib
-import clinical_trial.modeling as modeling
-
-importlib.invalidate_caches()
-importlib.reload(modeling)
-
-print("Updated MLflow training code loaded successfully!")
-
-# COMMAND ----------
-
 # This file is a Databricks source notebook; execute in workspace with a serverless environment.
 import os, sys
 from pathlib import Path

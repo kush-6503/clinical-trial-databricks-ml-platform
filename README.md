@@ -1,5 +1,7 @@
 # Clinical Trial Data Engineering & Mosaic AI Analytics Platform
 
+![Local checks](https://github.com/kush-6503/clinical-trial-databricks-ml-platform/actions/workflows/local-ci.yml/badge.svg)
+
 **Databricks Free Edition · Python · PySpark · Delta Lake · Unity Catalog · Lakeflow Jobs · MLflow · Mosaic AI**
 
 > Portfolio / learning project built with **synthetic data only**. No real patient records, actual clinical operations, medical predictions, or production compliance claims.
@@ -29,7 +31,7 @@ All four data-quality checks reported pass with zero duplicate and missing keys 
 | F1 | 0.480 | 0.478 |
 | ROC-AUC | 0.676 | 0.669 |
 
-The split uses distinct participants in training and test sets. These are simulation metrics, **not clinical performance**.
+The split uses distinct participants in training and test sets. These are simulation metrics, **not clinical performance**. Predictive power is modest (ROC-AUC about 0.67); the project demonstrates the pipeline and evaluation method, not a strong model. The values above come from the Databricks run. The local Pandas run gives slightly different Random Forest precision, recall and F1.
 
 ## Architecture
 
@@ -47,7 +49,7 @@ The `04_mlflow_training.py` notebook was run **separately**, logging Logistic Re
 ## Repository structure
 
 ```text
-clinical-trial-databricks/
+clinical-trial-databricks-ml-platform/
 ├── 00_generate_synthetic_data.py
 ├── 01_bronze_ingestion.py
 ├── 02_silver_transformations.py
@@ -62,7 +64,9 @@ clinical-trial-databricks/
 │   ├── local_pipeline.py
 │   └── cli.py
 ├── sql/clinical_kpis.sql
-├── tests/test_pipeline.py
+├── tests/
+│   ├── test_pipeline.py
+│   └── test_export_integrity.py
 ├── docs/architecture.md
 ├── docs/verified_execution.md
 └── .github/workflows/local-ci.yml

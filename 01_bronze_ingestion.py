@@ -15,9 +15,3 @@ dbutils.widgets.text('catalog','workspace'); dbutils.widgets.text('schema','clin
 catalog=dbutils.widgets.get('catalog'); schema=dbutils.widgets.get('schema')
 bronze(spark,f'/Volumes/{catalog}/{schema}/raw_data',catalog,schema)
 print('Bronze Delta tables created')
-
-# COMMAND ----------
-
-spark.sql("""
-SHOW TABLES IN workspace.clinical_trial_portfolio
-""").show(truncate=False)
