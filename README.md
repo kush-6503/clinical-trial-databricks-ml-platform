@@ -77,7 +77,7 @@ clinical-trial-databricks-ml-platform/
 1. Create a Free Edition workspace with serverless notebook access and a writable Unity Catalog catalog (`workspace` was used in the verified run). Use the schema `clinical_trial_portfolio`.
 2. Upload all root-level `*.py` notebooks **as Databricks source notebooks**, and the `clinical_trial/` Python package as workspace files at the same folder level.
 3. Keep each notebook's `catalog=workspace` and `schema=clinical_trial_portfolio` widgets. Run notebooks 00 → 01 → 02 → 05 → 03. Then run notebook 04 separately to train and track models.
-4. For MLflow experiment path portability, set `MLFLOW_EXPERIMENT_PATH` to an absolute Databricks workspace experiment path if you need a named experiment, for example `/Users/YOUR_WORKSPACE_USER/synthetic_clinical_visit_miss_risk`. If unset, MLflow uses its notebook default experiment. The **original deployed code** used a specific user path; this publication-friendly update has not been cloud-reverified.
+4. For MLflow experiment path portability, set `MLFLOW_EXPERIMENT_PATH` to an absolute Databricks workspace experiment path if you need a named experiment, for example `/Users/YOUR_WORKSPACE_USER/synthetic_clinical_visit_miss_risk`. If unset, MLflow uses its notebook default experiment. The **original deployed code** used a specific user path; the current version has not been cloud-reverified.
 5. Run 06 to use `ai_query()`. Inference requires access to `system.ai.gpt-oss-120b`; model endpoints, quotas, costs and permissions vary. Inspect and verify the generated text.
 6. In **Jobs & Pipelines**, create six notebook tasks with the dependency order above; choose Serverless compute and set `catalog`/`schema` notebook task parameters for tasks 00–05. Notebook 06 uses fully qualified names and requires no parameters in this implementation. Manually run the job and inspect all six statuses.
 
@@ -102,9 +102,9 @@ The Pandas local pipeline provides an independently executable reference simulat
 - `ai_query` is an introductory Mosaic AI-related extension, not a deployed autonomous clinical agent.
 - A previously saved Databricks-specific MLflow experiment path was replaced with `MLFLOW_EXPERIMENT_PATH` for GitHub portability; revalidate the public version in your workspace if you deploy it.
 
-## Evidence and interview-ready discussion
+## Execution evidence
 
-See [Databricks evidence](docs/verified_execution.md) for actual observed counts, two MLflow experiment runs, the six-task workflow status, and the AI summary. Suggested screenshots: successful Lakeflow job graph, MLflow runs, Unity Catalog tables, and AI quality-summary row. Remove workspace identifiers from screenshots before committing.
+See [Databricks evidence](docs/verified_execution.md) for actual observed counts, two MLflow experiment runs, the six-task workflow status, and the AI summary.
 
 ## License
 MIT. See [LICENSE](LICENSE).
