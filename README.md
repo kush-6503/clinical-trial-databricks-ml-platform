@@ -6,6 +6,12 @@
 
 > Portfolio / learning project built with **synthetic data only**. No real patient records, actual clinical operations, medical predictions, or production compliance claims.
 
+## Part of the AI-Powered Clinical Data Product & MCP Integration Platform
+
+This repository is the **data engineering and ML** component. The other component is [Clinical Data MCP Server](https://github.com/kush-6503/clinical-data-mcp).
+
+The two are complementary. Each runs its own pipeline and writes its own tables (`clinical_trial_portfolio` and `clinical_demo`). The MCP server does not read the data platform's Gold tables. MCP evidence: [verification evidence](https://github.com/kush-6503/clinical-data-mcp/blob/main/docs/verification_evidence.md).
+
 ## Overview
 
 Builds a Medallion data pipeline from synthetic participant, study-visit, lab, and adverse-event records; quarantines malformed or duplicate rows; publishes Gold analytics and pre-visit ML features; tracks two classical ML models; and generates a grounded data-quality report with Databricks `ai_query()`.
